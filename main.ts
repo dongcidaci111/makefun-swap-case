@@ -1,6 +1,8 @@
-import { globSync, readFileSync, writeFileSync } from "fs";
+import * as fs from "node:fs";
 
-const [input] = globSync("/input/*");
-const answer = readFileSync(input).map(byte =>
-  (byte | 32) > 96 && (byte | 32) < 123 ? byte ^ 32 : byte);
-writeFileSync(input.replace("input", "output").replace(".in", ".out"), answer);
+const [source] = fs.globSync("/input/*");
+const content = fs.readFileSync(source);
+const swapped = content.map((value) =>
+  (value | 32) >= 97 && (value | 32) <= 122 ? value ^ 32 : value
+);
+fs.writeFileSync(source.replace("input", "output").replace(/\.in$/, ".out"), swapped);
